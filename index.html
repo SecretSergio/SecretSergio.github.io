@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulces Creppas 🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<meta name="description" content="Las mejores crepas dulces y saladas de la ciudad. ¡Pídelas ahora!">
+<meta property="og:title" content="Dulces Creppas 🌸">
+<meta property="og:image" content="https://i.blogs.es/b45e35/como-hacer-masa-para-crepas-3-/450_1000.jpg">
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Creppas 👩🏻‍🍳 *ੈ✩‧</div>
+        
+        <div id="shop-status" class="status-badge">Cargando...</div>
+
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#builder">Arma la tuya</a></li> 
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+       <div class="nav-icons">
+            <div class="profile-btn" onclick="toggleProfileModal()">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div id="profile-modal" class="profile-overlay">
+        <div class="profile-card">
+            <button class="close-profile" onclick="toggleProfileModal()"><i class="fas fa-times"></i></button>
+            <div class="profile-header">
+                <div class="profile-avatar">👩🏻‍🍳</div>
+                <h3>Dulces Creppas</h3>
+                <p>Prados Norte</p>
+            </div>
+            <div class="profile-body">
+                <h4><i class="fas fa-clock"></i> Horarios</h4>
+                <ul>
+                    <li>Jueves - Domingo: 4:00 PM - 11:00 PM</li>
+                </ul>
+                <hr>
+                <h4><i class="fas fa-share-alt"></i> Nuestras Redes</h4>
+                <div class="profile-socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <button class="btn-primary" style="width:100%; margin-top:15px;" onclick="toggleProfileModal()">¡Entendido!</button>
+        </div>
+    </div>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1> ♡ Dulzura en cada bocado ♡</h1>
+            <p>Las mejores crepas dulces y saladas de la ciudad.</p>
+            <br><a href="#menu" class="btn-primary">Ver Menú <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <h2>Nuestro Menú 🍴</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filterMenu('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterMenu('dulce')">Dulces</button>
+            <button class="filter-btn" onclick="filterMenu('salada')">Saladas</button>
+        </div>
+        
+        <div class="products-grid" id="products-container"></div>
+    </section>
+
+    <section id="builder" class="builder-section">
+        <h2>¡Arma tu Crepa!</h2>
+        <p>Elige tus ingredientes favoritos y crea algo único.</p>
+        
+        <div class="builder-container">
+            <div class="builder-options">
+                <h3>1. Elige tu Relleno </h3>
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Nutella" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🍫 Nutella</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Queso Crema" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🧀 Queso Philadelfia</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Lechera" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🥛 Lechera</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Cajeta" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🍯 Cajeta</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Hersheys" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🍫🍫 Hershies</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Crema de cacahuate" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🥜 Crema de cacahuate</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="relleno" value="Salsa de tomate" data-price="15" onchange="calculateCustomPrice()">
+                        <span>🍅 Salsa de tomate</span>
+                    </label>
+                </div>
+
+                <h3>2. Elige tu Fruta </h3>
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Fresa" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🍓 Fresa</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Plátano" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🍌 Plátano</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Durazno" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🍑 Durazno</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Zarzamora" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🫐 Zarzamora</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Uva" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🍇 Uva</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Mango" data-price="10" onchange="calculateCustomPrice()">
+                        <span>🥭 Mango</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="fruta" value="Piña" data-price="10" onchange="calculateCustomPrice()"> 
+                        <span>🍍 Piña</span>
+                    </label>
+                </div>
+
+                <h3>3. Agrega Toppings </h3>
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Fresa" data-price="10" onchange="calculateCustomPrice()">
+                        <span>🍓 Fresa</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Plátano" data-price="10" onchange="calculateCustomPrice()">
+                        <span>🍌 Plátano</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Nuez" data-price="10" onchange="calculateCustomPrice()">
+                        <span>🥜 Nuez</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Oreo" data-price="10" onchange="calculateCustomPrice()">
+                        <span>🍪 Oreo</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Chispas de Chocolate" data-price="10" onchange="calculateCustomPrice()">
+                        <span>Chispas de chocolate</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="checkbox" name="topping" value="Chococrispis" data-price="10" onchange="calculateCustomPrice()">
+                        <span>chococrispis</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="builder-summary">
+                <h3>Tu Creación 👩‍🍳</h3>
+                <ul id="custom-summary-list">
+                    <li>Base de Crepa: $40</li>
+                </ul>
+                <div class="total-price">Total: $<span id="custom-total">40</span></div>
+                <button class="btn-primary" onclick="addCustomCrepeToCart()">¡La quiero!</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2>Visítanos 📍</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> MZ 009, Morelos 3ra Secc, San Pablo de las Salinas</p>
+                <p><i class="fab fa-whatsapp"></i> +52 56 4567 0674</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.77259160534!2d-99.096352!3d19.679717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDQwJzQ3LjAiTiA5OcKwMDUnNDYuOSJX!5e0!3m2!1ses!2smx!4v1620000000000!5m2!1ses!2smx" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Dulces Creppas. ♡ Dulzura en cada bocado ♡</p>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Tu Pedido 📝</h3>
+                <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-msg">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-footer">
+                <h3>Total: $<span id="cart-total">0</span></h3>
+                <button class="btn-checkout" onclick="checkoutWhatsapp()">Pedir por WhatsApp <i class="fab fa-whatsapp"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <div class="mobile-nav">
+        <a href="#menu"><i class="fas fa-utensils"></i><span>Menú</span></a>
+        <a href="#builder"><i class="fas fa-magic"></i><span>Crear</span></a>
+        
+        <div class="mobile-cart-wrap">
+            <div class="mobile-cart-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="mobile-cart-count">0</span> 
+            </div>
+        </div>
+        
+        <a href="#contacto"><i class="fas fa-map-marker-alt"></i><span>Visítanos</span></a>
+    </div>
+
+</body>
+</html>

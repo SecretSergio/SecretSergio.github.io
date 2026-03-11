@@ -1,0 +1,833 @@
+:root {
+    --pink-light: #FFC1CC; /* Rosa Pastel */
+    --pink-dark: #FF1493;  /* Fucsia para botones */
+    --cream: #FFFDD0;      /* Crema para fondos suaves */
+    --white: #FFFFFF;
+    --choco: #5D4037;      /* Café para textos y detalles */
+    --text-color: #4A4A4A;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--white);
+    color: var(--text-color);
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Fredoka', cursive;
+    color: var(--choco);
+}
+
+/* Navegación */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--pink-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--pink-dark);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--choco);
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--choco);
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--pink-dark);
+    color: white;
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--choco);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+   background: linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.3)), url('img/logo.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--pink-dark);
+    text-shadow: 2px 2px 0px var(--white);
+}
+.hero p {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary {
+    background-color: var(--pink-dark);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    background-color: var(--choco);
+}
+
+/* Menu */
+.menu-section {
+    padding: 4rem 5%;
+    background-color: var(--cream);
+    text-align: center;
+}
+
+.menu-filters {
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 2px solid var(--pink-dark);
+    padding: 8px 20px;
+    border-radius: 20px;
+    color: var(--pink-dark);
+    cursor: pointer;
+    font-weight: bold;
+    margin: 0 5px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--pink-dark);
+    color: white;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+/* Flip Card */
+.product-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-info h3 {
+    color: var(--pink-dark);
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--choco);
+    margin: 10px 0;
+}
+
+.add-btn {
+    background-color: var(--pink-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: var(--choco);
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.add-btn:hover {
+    background-color: var(--pink-dark);
+    color: white;
+}
+
+/* Contacto */
+.contact-section {
+    padding: 4rem 5%;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.contact-info i {
+    color: var(--pink-dark);
+    margin-right: 10px;
+    width: 25px;
+}
+
+.socials {
+    margin-top: 1rem;
+}
+
+.socials a {
+    font-size: 2rem;
+    margin-right: 15px;
+    color: var(--choco);
+}
+
+.map-box {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Footer */
+footer {
+    background-color: var(--pink-dark);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* Carrito Modal */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: flex-end;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.cart-overlay.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.cart-modal {
+    background: var(--white);
+    width: 350px;
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.75rem;
+    gap: 10px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    font-size: 0.95rem;
+    color: var(--choco);
+    margin-bottom: 3px;
+}
+
+.cart-item-price {
+    font-size: 0.85rem;
+    color: var(--pink-dark);
+    font-weight: bold;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--pink-dark);
+    background: white;
+    color: var(--pink-dark);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    line-height: 1;
+}
+
+.qty-btn:hover {
+    background: var(--pink-dark);
+    color: white;
+}
+
+.qty-number {
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--choco);
+    min-width: 18px;
+    text-align: center;
+}
+
+.trash-btn {
+    cursor: pointer;
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-left: 4px;
+    transition: color 0.2s;
+}
+
+.trash-btn:hover {
+    color: #e74c3c;
+}
+
+.cart-footer {
+    border-top: 2px solid var(--pink-light);
+    padding-top: 1rem;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: #25D366; /* Color WhatsApp */
+    color: white;
+    border: none;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Ocultar en móvil para implementar toggle */
+    }
+    .hamburger {
+        display: block;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+/* --- ESTILOS NUEVOS --- */
+
+/* Badge de Estado (Abierto/Cerrado) */
+.status-badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: white;
+    margin-right: auto; /* Empuja el badge a la izquierda cerca del logo */
+    margin-left: 20px;
+    animation: pulse 2s infinite;
+}
+
+.status-open {
+    background-color: #2ecc71; /* Verde */
+    box-shadow: 0 0 10px #2ecc71;
+}
+
+.status-closed {
+    background-color: #e74c3c; /* Rojo */
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+/* Sección Arma tu Crepa */
+.builder-section {
+    padding: 4rem 5%;
+    background-color: #fff0f5; /* Un rosa muy muy clarito */
+    text-align: center;
+}
+
+.builder-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.builder-options {
+    flex: 2;
+    min-width: 300px;
+}
+
+.builder-options h3 {
+    margin: 1.5rem 0 1rem 0;
+    color: var(--pink-dark);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+/* Tarjetas de ingredientes seleccionables */
+.option-card {
+    background: white;
+    padding: 15px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Cuando el checkbox está marcado */
+.option-card:has(input:checked) {
+    border-color: var(--pink-dark);
+    background-color: #fff0f5;
+}
+
+.option-card input {
+    accent-color: var(--pink-dark); /* Pinta el checkbox de rosa */
+}
+
+/* Resumen lateral */
+.builder-summary {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    height: fit-content;
+    border: 2px dashed var(--pink-light);
+}
+
+.builder-summary ul {
+    list-style: none;
+    margin: 1rem 0;
+    color: var(--text-color);
+}
+
+.total-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--choco);
+    margin: 1rem 0;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* Ajuste móvil para el badge */
+@media (max-width: 768px) {
+    /* Ajustamos la barra para que el badge no empuje todo */
+    .navbar {
+        padding: 0.5rem 3%;
+        display: grid; /* Cambiamos a rejilla para controlar mejor los espacios */
+        grid-template-columns: auto 1fr auto; 
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.2rem; /* Logo un poco más pequeño en móvil */
+    }
+
+    .status-badge {
+        font-size: 0.65rem; /* Letra más pequeña */
+        padding: 4px 8px;
+        margin: 0;
+        text-align: center;
+        white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+        justify-self: center; /* Lo centra en el espacio disponible */
+    }
+
+    /* Ajustamos el icono de hamburguesa y carrito para que no se amontonen */
+    .nav-links {
+        display: none; 
+    }
+
+    .hamburger {
+        display: block;
+        font-size: 1.2rem;
+    }
+}
+/* Animación de salto para el carrito */
+.cart-jump {
+    animation: jump 0.4s ease-in-out;
+}
+
+@keyframes jump {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.4); color: var(--pink-dark); }
+    100% { transform: scale(1); }
+}
+.cart-icon:hover {
+    cursor: pointer;
+    color: var(--pink-dark);
+    transform: translateY(-3px); /* Se eleva un poquito al pasar el mouse */
+}
+
+.option-card {
+    padding: 10px; /* Un poco menos de espacio interno para que quepan más */
+    font-size: 0.9rem; /* Letra un poquito más pequeña */
+}
+
+.builder-options h3 {
+    font-size: 1.1rem;
+    border-left: 4px solid var(--pink-dark);
+    padding-left: 10px;
+    margin-top: 20px;
+}
+
+
+/* Menú Inferior Móvil */
+.mobile-nav {
+    display: none; /* Oculto por defecto en computadora */
+}
+
+@media (max-width: 768px) {
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        height: 65px;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        z-index: 1100;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 2px solid var(--pink-light);
+    }
+
+    .mobile-nav a, .mobile-cart-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--choco);
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+
+    .mobile-nav i {
+        font-size: 1.2rem;
+        margin-bottom: 3px;
+        color: var(--pink-dark);
+    }
+
+    .mobile-cart-btn {
+        background: var(--pink-dark);
+        color: white !important;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-top: -35px; /* Efecto flotante hacia arriba */
+        border: 4px solid white;
+        justify-content: center;
+        position: relative;
+    }
+
+    .mobile-cart-btn i { color: white; margin: 0; }
+    
+    #mobile-cart-count {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: var(--choco);
+        font-size: 0.6rem;
+        padding: 2px 5px;
+        border-radius: 10px;
+    }
+
+    /* Ajuste para que el footer no se tape con el menú nuevo */
+    body { padding-bottom: 70px; }
+}   
+
+
+
+/* Ajuste para que el botón de WhatsApp no se esconda */
+#cart-sidebar {
+    /* Le damos un margen inferior igual al alto de tu barra móvil */
+    padding-bottom: 80px !important; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Si tienes un contenedor específico para el botón de compra */
+.cart-footer {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 15px;
+    width: 100%;
+    z-index: 10;
+}
+
+
+
+#cart-sidebar {
+    /* ... lo que ya tengas ... */
+    z-index: 3000 !important; /* Esto lo pone al frente de la barra rosa */
+    height: 100vh; /* Asegura que ocupe todo el alto */
+    display: flex;
+    flex-direction: column;
+}
+
+/* El contenedor donde está el botón de WhatsApp */
+.cart-footer {
+    padding-bottom: 90px !important; /* ESTO es lo que empuja el botón verde hacia arriba para que no lo tape la barra rosa */
+    background: white;
+}
+
+
+.toast-notification {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--choco);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    z-index: 5000;
+    transition: 0.3s;
+    opacity: 0;
+}
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+
+
+
+
+
+
+/* Botón de Perfil en el Nav */
+.profile-btn {
+    font-size: 1.8rem;
+    color: var(--choco);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+    color: var(--pink-dark);
+}
+
+/* Overlay del Perfil */
+.profile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 2000;
+}
+
+.profile-overlay.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Tarjeta de Perfil */
+.profile-card {
+    background: white;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 25px;
+    padding: 2rem;
+    position: relative;
+    text-align: center;
+    transform: scale(0.8);
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.profile-overlay.open .profile-card {
+    transform: scale(1);
+}
+
+.close-profile {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 1.2rem;
+    color: #999;
+    cursor: pointer;
+}
+
+.profile-avatar {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.profile-header h3 {
+    color: var(--pink-dark);
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.profile-body {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.profile-body h4 {
+    margin-bottom: 10px;
+    color: var(--choco);
+    font-size: 1rem;
+}
+
+.profile-body ul {
+    list-style: none;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.profile-socials {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.profile-socials a {
+    font-size: 1.8rem;
+    color: var(--choco);
+    transition: 0.3s;
+}
+
+.profile-socials a:hover {
+    color: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 15px 0;
+}
